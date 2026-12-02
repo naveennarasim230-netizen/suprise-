@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', 'Dancing Script', 'Brush Script MT', cursive;
+  --font-hand: 'Dancing Script', 'Segoe Script', cursive;
+  --font-body: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #ffd6e8;
+  color: #5a223b;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Soft Romantic Glass Containers */
+.pink-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 218, 236, 0.62) 55%,
+    rgba(222, 240, 255, 0.56) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 18px 48px rgba(238, 108, 166, 0.24),
+    0 0 36px rgba(255, 165, 208, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+.dark-rose-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(116, 17, 64, 0.72) 0%,
+    rgba(74, 9, 41, 0.82) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 198, 224, 0.42);
+  box-shadow:
+    0 20px 52px rgba(18, 2, 10, 0.48),
+    0 0 38px rgba(255, 132, 185, 0.25),
+    inset 0 1px 2px rgba(255, 226, 240, 0.28);
+}
+
+/* Custom Scrollbar for long letters */
+.romantic-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.romantic-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.romantic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 170, 210, 0.55);
+  border-radius: 999px;
+}
+
+/* Keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.8deg);
+  }
+}
+
+@keyframes heartbeatSoft {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.045);
+  }
+  34% {
+    transform: scale(0.99);
+  }
+  52% {
+    transform: scale(1.035);
+  }
+  75% {
+    transform: scale(1);
+  }
+}
+
+@keyframes flowerPulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 14px rgba(255, 118, 179, 0.65));
+  }
+  50% {
+    transform: scale(1.07) rotate(3deg);
+    filter: drop-shadow(0 0 26px rgba(255, 148, 200, 0.92));
+  }
+}
+
+@keyframes flowerSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes countdownPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) translateY(10px);
+    filter: blur(4px);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.12) translateY(-2px);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes sparkleOrbit {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25) rotate(180deg);
+  }
+}
+
+@keyframes bubblePop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.36);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(0.18);
+    opacity: 0;
+  }
+  88% {
+    transform: scale(1.08);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shakeGentle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-6px);
+  }
+  80% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  52%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleX(1) scaleY(1) skewX(-1deg);
+  }
+  25% {
+    transform: scaleX(0.94) scaleY(1.08) skewX(2deg);
+  }
+  50% {
+    transform: scaleX(1.05) scaleY(0.95) skewX(-2deg);
+  }
+  75% {
+    transform: scaleX(0.97) scaleY(1.06) skewX(1deg);
+  }
+}
+
+@keyframes redRevealZoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.76);
+    filter: blur(8px);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in-soft {
+  animation: fadeInSoft 0.8s ease-out both;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-heartbeat {
+  animation: heartbeatSoft 2.4s ease-in-out infinite;
+}
+
+.animate-flower-pulse {
+  animation: flowerPulse 2.4s ease-in-out infinite;
+}
+
+.animate-flower-spin {
+  animation: flowerSpinSlow 18s linear infinite;
+}
+
+.animate-countdown-pop {
+  animation: countdownPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bubble-pop {
+  animation: bubblePop 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animate-shake {
+  animation: shakeGentle 0.42s ease-in-out;
+}
+
+.animate-cursor {
+  animation: cursorBlink 0.85s ease-in-out infinite;
+}
+
+.animate-red-reveal {
+  animation: redRevealZoom 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
