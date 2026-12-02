@@ -603,12 +603,12 @@ export const Page4FeelingTree: React.FC<Page4FeelingTreeProps> = ({
               Some Feelings Are Too Beautiful for Words... 💌
             </h2>
 
-            <div className="dark-rose-glass relative w-full rounded-3xl px-5 py-5 sm:px-7 sm:py-6">
+            <div className="dark-rose-glass page4-letter-box relative w-full rounded-3xl">
               <div
                 ref={scrollRef}
                 className="romantic-scroll max-h-[42dvh] overflow-y-auto pr-2 md:max-h-[58dvh]"
               >
-                <p className="font-hand whitespace-pre-wrap text-lg leading-relaxed text-white sm:text-xl md:text-[21px]">
+                <p className="font-hand whitespace-pre-wrap text-base leading-[1.65] text-white sm:text-lg sm:leading-relaxed md:text-[21px]">
                   {visibleText}
                   {!letterDone && (
                     <span className="animate-cursor ml-0.5 inline-block h-5 w-0.5 bg-pink-200 align-middle shadow-[0_0_8px_#ffffff]" />

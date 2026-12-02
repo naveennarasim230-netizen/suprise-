@@ -48,6 +48,36 @@ body {
   font-family: var(--font-body);
 }
 
+.page4-letter-box {
+  padding: 1.5rem;
+}
+
+.page9-final-letter-box {
+  padding: 1.75rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .page4-letter-box {
+    padding: 1.75rem 2rem;
+  }
+
+  .page9-final-letter-box {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .page4-letter-box {
+    padding: 2rem 2.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page9-final-letter-box {
+    padding: 2.5rem 3rem;
+  }
+}
+
 /* Soft Romantic Glass Containers */
 .pink-glass {
   background: linear-gradient(

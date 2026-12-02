@@ -407,7 +407,7 @@ export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToP
       {phase === 'reading' && (
         <div className="relative z-20 flex w-full max-w-2xl flex-col items-center animate-fade-in-up">
           <div
-            className="relative w-full rounded-[2rem] border-2 border-pink-200/90 px-5 py-6 sm:px-9 sm:py-8"
+            className="page9-final-letter-box relative w-full rounded-[2rem] border-2 border-pink-200/90"
             style={{
               background:
                 'linear-gradient(160deg, rgba(255, 252, 248, 0.94) 0%, rgba(255, 240, 246, 0.92) 100%)',
@@ -426,9 +426,9 @@ export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToP
             {/* Continuous Scrollable Handwritten Letter (no horizontal scroll) */}
             <div
               ref={letterScrollRef}
-              className="romantic-scroll max-h-[56dvh] overflow-y-auto overflow-x-hidden pr-2 text-left sm:max-h-[60dvh]"
+              className="romantic-scroll max-h-[56dvh] overscroll-contain overflow-y-auto overflow-x-hidden pr-2 text-left sm:max-h-[60dvh]"
             >
-              <p className="font-hand whitespace-pre-wrap break-words text-xl leading-relaxed text-[#5c1b39] sm:text-2xl">
+              <p className="font-hand whitespace-pre-wrap break-words text-lg leading-relaxed text-[#5c1b39] sm:text-xl md:text-2xl">
                 {visibleLetter}
                 {!letterDone && (
                   <span className="animate-cursor ml-0.5 inline-block h-5 w-0.5 bg-pink-500 align-middle" />
