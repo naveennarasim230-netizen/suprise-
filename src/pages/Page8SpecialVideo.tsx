@@ -1,58 +1,48 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Film, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Film, Pause, Play, RotateCcw } from 'lucide-react';
 import { FlowerButton } from '../components/FlowerButton';
 
 interface Page8SpecialVideoProps {
   onNext: () => void;
   disabled?: boolean;
-  customVideoUrl: string | null;
-  onSelectCustomVideo: (url: string) => void;
 }
 
 const BASE = import.meta.env.BASE_URL || '/';
-const VIDEO_CANDIDATES = [`${BASE}assets/abi-special-video.mp4`, `${BASE}abi-special-video.mp4`];
+const VIDEO_SRC = `${BASE}assets/video1.mp4`;
 
 export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
   onNext,
-  disabled = false,
-  customVideoUrl,
-  onSelectCustomVideo
+  disabled = false
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [candidateIdx, setCandidateIdx] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [hasError, setHasError] = useState<boolean>(false);
-  const [isMuted, setIsMuted] = useState<boolean>(true);
   const [hasFinishedOnce, setHasFinishedOnce] = useState<boolean>(false);
   const [videoEnded, setVideoEnded] = useState<boolean>(false);
   const [clickedNext, setClickedNext] = useState<boolean>(false);
-
-  const activeSrc = customVideoUrl || VIDEO_CANDIDATES[candidateIdx];
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [currentTime, setCurrentTime] = useState<number>(0);
+  const [duration, setDuration] = useState<number>(0);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setHasError(false);
     setIsLoading(true);
 
-    if (customVideoUrl) return;
-
-    // Verify candidate exists and is not an SPA HTML fallback before letting <video> hang
+    // Detect a missing asset or SPA HTML fallback before showing an empty video player.
     const checkVideoAsset = async () => {
       try {
-        const res = await fetch(VIDEO_CANDIDATES[candidateIdx], { method: 'HEAD' });
+        const res = await fetch(VIDEO_SRC, { method: 'HEAD' });
         const ct = (res.headers.get('content-type') || '').toLowerCase();
         if (!res.ok || ct.includes('text/html')) {
           if (!cancelled) {
-            if (candidateIdx < VIDEO_CANDIDATES.length - 1) {
-              setCandidateIdx((prev) => prev + 1);
-            } else {
-              setIsLoading(false);
-              setHasError(true);
-            }
+            setIsLoading(false);
+            setHasError(true);
           }
         }
       } catch {
-        // Fallback to <video> element error/timeout handling
+        // The video element reports network errors if the asset cannot be fetched.
       }
     };
     void checkVideoAsset();
@@ -70,50 +60,44 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
       cancelled = true;
       window.clearTimeout(stallTimer);
     };
-  }, [activeSrc, candidateIdx, customVideoUrl]);
-
-  const handleToggleSound = () => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const nextMuted = !isMuted;
-    vid.muted = nextMuted;
-    setIsMuted(nextMuted);
-    if (vid.paused && !videoEnded) {
-      void vid.play().catch(() => {});
-    }
-  };
+  }, []);
 
   const handleReplay = () => {
     const vid = videoRef.current;
     if (!vid) return;
     setVideoEnded(false);
     vid.currentTime = 0;
-    void vid.play().catch(() => {});
+    void vid.play().catch((playError: unknown) => {
+      setPlaybackError('Video playback could not start. Use the play control to try again.');
+      console.error('First video could not be replayed:', playError);
+    });
+  };
+
+  const handleTogglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    setPlaybackError(null);
+    if (video.paused) {
+      void video.play().catch((playError: unknown) => {
+        setPlaybackError('Video playback could not start. Try pressing Play again.');
+        console.error('First video could not be played:', playError);
+      });
+    } else {
+      video.pause();
+    }
   };
 
   const handleRetry = () => {
     setHasError(false);
     setIsLoading(true);
-    setCandidateIdx(0);
     if (videoRef.current) {
       videoRef.current.load();
     }
   };
 
   const handleVideoError = () => {
-    if (!customVideoUrl && candidateIdx < VIDEO_CANDIDATES.length - 1) {
-      setCandidateIdx((prev) => prev + 1);
-      return;
-    }
     setIsLoading(false);
     setHasError(true);
-  };
-
-  const handleLocalVideoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    onSelectCustomVideo(url);
   };
 
   return (
@@ -168,59 +152,44 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
                 <p className="text-xs leading-relaxed text-pink-100/80 sm:text-sm">
                   Make sure{' '}
                   <code className="rounded bg-white/10 px-1.5 py-0.5 text-pink-200">
-                    public/assets/abi-special-video.mp4
+                    public/assets/video1.mp4
                   </code>{' '}
-                  is attached, or click retry / select a local video to preview:
+                  is included in the deployed site, then try again:
                 </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleRetry}
-                  className="cursor-pointer rounded-full border border-pink-300/60 bg-pink-500/30 px-5 py-2 text-xs font-semibold text-white transition hover:bg-pink-500/50 sm:text-sm"
-                >
-                  Retry Video
-                </button>
-                <label className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 px-5 py-2 text-xs font-bold text-white shadow-lg transition hover:scale-105 sm:text-sm">
-                  <Film className="h-4 w-4" />
-                  <span>Select abi-special-video.mp4</span>
-                  <input
-                    type="file"
-                    accept="video/mp4,video/*"
-                    onChange={handleLocalVideoSelect}
-                    className="hidden"
-                  />
-                </label>
               </div>
               <button
                 type="button"
-                onClick={() => {
-                  if (clickedNext || disabled) return;
-                  setClickedNext(true);
-                  onNext();
-                }}
-                disabled={clickedNext || disabled}
-                className="mt-1 cursor-pointer text-xs font-medium text-pink-200/75 underline underline-offset-4 transition hover:text-white"
+                onClick={handleRetry}
+                className="cursor-pointer rounded-full border border-pink-300/60 bg-pink-500/30 px-5 py-2 text-xs font-semibold text-white transition hover:bg-pink-500/50 sm:text-sm"
               >
-                Continue to final letter →
+                Retry Video
               </button>
             </div>
           ) : (
             <video
               ref={videoRef}
-              key={activeSrc}
-              src={activeSrc}
+              src={VIDEO_SRC}
               autoPlay
-              muted={isMuted}
+              muted
               playsInline
               controls={false}
               preload="metadata"
+              onLoadedMetadata={(event) => {
+                setDuration(event.currentTarget.duration || 0);
+                setIsLoading(false);
+              }}
               onLoadedData={() => setIsLoading(false)}
               onCanPlay={() => setIsLoading(false)}
               onWaiting={() => setIsLoading(true)}
-              onPlaying={() => setIsLoading(false)}
+              onPlaying={() => {
+                setIsLoading(false);
+                setIsPlaying(true);
+              }}
+              onPause={() => setIsPlaying(false)}
+              onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
               onEnded={() => {
                 setVideoEnded(true);
+                setIsPlaying(false);
                 setHasFinishedOnce(true);
               }}
               onError={handleVideoError}
@@ -230,27 +199,32 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
             />
           )}
 
-          {/* Video Controls Bar (Sound Toggle + Replay when finished) */}
+          {/* Replay control appears after the video finishes */}
           {!hasError && !isLoading && (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-3 pb-1">
               <button
                 type="button"
-                onClick={handleToggleSound}
+                onClick={handleTogglePlayback}
+                aria-label={isPlaying ? 'Pause video' : 'Play video'}
                 className="flex cursor-pointer items-center gap-2 rounded-full border border-pink-200/45 bg-white/12 px-4 py-2 text-xs font-semibold text-pink-50 backdrop-blur-md transition hover:bg-white/22 active:scale-95 sm:text-sm"
               >
-                {isMuted ? (
-                  <>
-                    <VolumeX className="h-4 w-4 text-pink-300" />
-                    <span>Sound Off — Tap to Unmute</span>
-                  </>
-                ) : (
-                  <>
-                    <Volume2 className="h-4 w-4 text-pink-300" />
-                    <span>Sound On</span>
-                  </>
-                )}
+                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                <span>{isPlaying ? 'Pause Video' : 'Play Video'}</span>
               </button>
-
+              <input
+                type="range"
+                min={0}
+                max={duration || 0}
+                step={0.1}
+                value={currentTime}
+                aria-label="Seek video"
+                onChange={(event) => {
+                  const time = Number(event.target.value);
+                  if (videoRef.current) videoRef.current.currentTime = time;
+                  setCurrentTime(time);
+                }}
+                className="w-32 accent-pink-400"
+              />
               {videoEnded && (
                 <button
                   type="button"
@@ -262,6 +236,11 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
                 </button>
               )}
             </div>
+          )}
+          {playbackError && (
+            <p role="status" className="mt-2 text-xs text-pink-100">
+              {playbackError}
+            </p>
           )}
         </div>
 
@@ -292,7 +271,7 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
       </main>
 
       <footer className="relative z-10 text-xs text-pink-200/60">
-        Page 8 of 9 • A Memory Captured With Love ❤️
+        Page 8 of 10 • A Memory Captured With Love ❤️
       </footer>
     </div>
   );

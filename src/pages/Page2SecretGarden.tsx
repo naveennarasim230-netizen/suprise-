@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Delete, RotateCcw } from 'lucide-react';
 import { AmbientMagicCanvas } from '../components/AmbientMagicCanvas';
 import { FlowerButton } from '../components/FlowerButton';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Page2SecretGardenProps {
   onContinue: () => void;
@@ -62,7 +61,6 @@ export const Page2SecretGarden: React.FC<Page2SecretGardenProps> = ({
   }, []);
 
   const triggerBubblePopVisual = (label: string) => {
-    soundEngine.playBubblePop();
     const id = Date.now() + Math.random();
     setPoppingKey((prev) => ({ ...prev, [label]: id }));
     setBursts((prev) => [...prev, { id, keyLabel: label }]);
@@ -81,7 +79,6 @@ export const Page2SecretGarden: React.FC<Page2SecretGardenProps> = ({
 
     if (next.length === 4) {
       if (verifySecretCode(next)) {
-        soundEngine.playChimeSuccess();
         setUnlocked(true);
       } else {
         setIsWrong(true);

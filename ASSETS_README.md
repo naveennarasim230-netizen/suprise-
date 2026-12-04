@@ -1,13 +1,18 @@
-# Adding Abi's Photo & Video Assets
+# Birthday Surprise Website Assets
 
-Before opening or deploying the website, place Abi's personal media files inside the `public/assets/` folder:
+The website's media is served from `public/assets/` and is copied into the production build. Keep these exact filenames so the pages and music player can load them:
 
 1. **Abi's Photograph (Page 7 - Particle Portrait)**
-   - Place the photo at `public/assets/abi-portrait.jpg` (also supports `.png`, `.jpeg`, or `.webp` with the filename `abi-portrait`).
+   - `public/assets/abi-portrait.png`
    - Page 7 automatically loads this project asset, pre-processes it into a high-detail black-and-white charcoal/pencil portrait, and animates thousands of glowing white particles assembling into her face within 3 seconds.
 
-2. **Special Birthday Video (Page 8 - A Special Video for Abi)**
-   - Place the video file at `public/assets/abi-special-video.mp4` (also checks `public/abi-special-video.mp4`).
-   - Page 8 plays the exact uploaded video responsively in its original aspect ratio, muted initially for autoplay compatibility with a sound toggle and replay controls.
+2. **Videos**
+   - `public/assets/video1.mp4` is used on Page 8.
+   - `public/assets/video2.mp4` is used on Page 9.
+   - Both pages keep the video muted, preserve its aspect ratio, and provide playback controls.
 
-> Note: If you want to preview Page 7 or Page 8 immediately before copying the files into `public/assets/`, both pages also provide a subtle local file picker fallback when the project asset file is not yet present.
+3. **Background music**
+   - `public/assets/song1.mp3`, `public/assets/song2.mp3`, and `public/assets/song3.mp3` are the only music sources.
+   - The persistent player starts playback only after the visitor presses Play. The selected track continues across page changes.
+
+Deploy the generated `dist/` output to make these assets available to visitors. A local preview cannot verify a remote deployment; check the deployed HTTPS asset URLs after publishing.

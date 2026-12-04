@@ -144,7 +144,7 @@ export const Page1Welcome: React.FC<Page1WelcomeProps> = ({ onNext, disabled = f
       </main>
 
       <footer className="relative z-20 text-center text-xs font-medium text-[#9f466e]/85 sm:text-sm">
-        Page 1 of 9 • Crafted with endless affection for Abi 💕
+        Page 1 of 10 • Crafted with endless affection for Abi 💕
       </footer>
     </div>
   );

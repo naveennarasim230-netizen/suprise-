@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Cake3DProps {
   isLit: boolean;
@@ -389,7 +388,6 @@ export const Cake3D: React.FC<Cake3DProps> = ({ isLit, onAssembled }) => {
             if (Math.abs(ts.vy) > 2.2) {
               // Satisfying landing bounce + cream/pink sparkle splash
               ts.vy = -ts.vy * 0.28;
-              soundEngine.playBubblePop();
               for (let s = 0; s < 18; s++) {
                 const a = (Math.PI * 2 * s) / 18;
                 emitSparks(
@@ -408,7 +406,6 @@ export const Cake3D: React.FC<Cake3DProps> = ({ isLit, onAssembled }) => {
                 tierStates[i + 1].active = true;
               } else {
                 allLanded = true;
-                soundEngine.playChimeSuccess();
                 emitSparks(
                   0,
                   targetY2,

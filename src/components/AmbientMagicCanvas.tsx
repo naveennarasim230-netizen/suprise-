@@ -367,7 +367,7 @@ export const AmbientMagicCanvas: React.FC<AmbientMagicCanvasProps> = ({ mode = '
       }
       ctx.globalAlpha = 1;
 
-      // 2. Rose petals (Page 9 mode)
+      // 2. Rose petals (final letter mode)
       for (const p of petals) {
         p.x += (p.vx + Math.sin(t * 1.2 + p.y * 0.02) * 0.35) * (dt * 60);
         p.y += p.vy * (dt * 60);

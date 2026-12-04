@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Cake3D } from '../components/Cake3D';
 import { FlowerButton } from '../components/FlowerButton';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Page6CakeMagicProps {
   onNext: () => void;
@@ -297,7 +296,6 @@ export const Page6CakeMagic: React.FC<Page6CakeMagicProps> = ({
 
   const handleLightUp = () => {
     if (isLit) return;
-    soundEngine.playChimeSuccess();
     setIsLit(true);
   };
 
@@ -435,7 +433,6 @@ export const Page6CakeMagic: React.FC<Page6CakeMagicProps> = ({
             <button
               type="button"
               onClick={() => {
-                soundEngine.playSparkle(520);
                 setStage('burning');
               }}
               className="fixed right-6 bottom-8 z-40 cursor-pointer rounded-full border-2 border-amber-300 bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 px-6 py-3.5 text-base font-extrabold tracking-wider text-white shadow-[0_0_28px_rgba(255,115,35,0.65)] transition-all duration-300 hover:scale-105 active:scale-95 animate-pulse sm:right-10 sm:bottom-10 sm:px-7 sm:py-4 sm:text-lg"

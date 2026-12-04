@@ -20,7 +20,8 @@ export default defineConfig({
           if (id.includes('Page6CakeMagic')) return 'page6';
           if (id.includes('Page7ParticlePortrait')) return 'page7';
           if (id.includes('Page8SpecialVideo')) return 'page8';
-          if (id.includes('Page9FinalLetter')) return 'page9';
+          if (id.includes('Page9SecondVideo')) return 'page9';
+          if (id.includes('Page10FinalLetter')) return 'page10';
           if (id.includes('node_modules/three')) return 'three';
         }
       }

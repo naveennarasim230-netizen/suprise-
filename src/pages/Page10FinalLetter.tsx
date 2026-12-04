@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AmbientMagicCanvas } from '../components/AmbientMagicCanvas';
 import { FlowerButton } from '../components/FlowerButton';
-import { soundEngine } from '../utils/soundEngine';
 
-interface Page9FinalLetterProps {
+interface Page10FinalLetterProps {
   onRestartToPage1: () => void;
 }
 
@@ -57,7 +56,7 @@ interface FinaleParticle {
   kind: 'dot' | 'heart';
 }
 
-export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToPage1 }) => {
+export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartToPage1 }) => {
   const [phase, setPhase] = useState<EnvelopePhase>('sealed');
   const [sealBroken, setSealBroken] = useState<boolean>(false);
   const [flapOpen, setFlapOpen] = useState<boolean>(false);
@@ -93,8 +92,6 @@ export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToP
   const handleOpenEnvelope = () => {
     if (phase !== 'sealed') return;
     setPhase('opening');
-    soundEngine.playSparkle(720);
-
     // 1. Heart wax seal cracks & breaks into glowing particles
     setSealBroken(true);
 
@@ -127,7 +124,6 @@ export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToP
       if (index >= FINAL_LETTER_TEXT.length) {
         window.clearInterval(interval);
         setLetterDone(true);
-        soundEngine.playChimeSuccess();
       }
     }, 22);
 
@@ -137,7 +133,6 @@ export const Page9FinalLetter: React.FC<Page9FinalLetterProps> = ({ onRestartToP
   // Final FINISH ✨ grand particle celebration & smooth navigation back to Page 1
   const handleFinish = () => {
     if (phase === 'finale') return;
-    soundEngine.playChimeSuccess();
     setPhase('finale');
   };
 

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AmbientMagicCanvas } from '../components/AmbientMagicCanvas';
 import { FlowerButton } from '../components/FlowerButton';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Page5BalloonsProps {
   onNext: () => void;
@@ -226,8 +225,6 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
 
   const handlePopBalloon = (b: SpecialBalloonDef) => {
     if (poppedIds.includes(b.id)) return;
-    soundEngine.playBalloonPop();
-
     const nextPopped = [...poppedIds, b.id];
     setPoppedIds(nextPopped);
 
@@ -240,7 +237,6 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
     if (nextPopped.length === 4) {
       scheduleTimeout(() => {
         setAssembling(true);
-        soundEngine.playChimeSuccess();
       }, 650);
       scheduleTimeout(() => {
         setShowFinalBox(true);
@@ -472,7 +468,7 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
       </main>
 
       <footer className="relative z-20 text-center text-xs font-medium text-[#9f466e]/85">
-        Page 5 of 9 • Four Little Pieces of Happiness 🎀
+        Page 5 of 10 • Four Little Pieces of Happiness 🎀
       </footer>
     </div>
   );

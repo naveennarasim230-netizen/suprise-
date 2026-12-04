@@ -5,7 +5,6 @@ import { ParticleTransition } from './components/ParticleTransition';
 import { Page1Welcome } from './pages/Page1Welcome';
 import { Page2SecretGarden } from './pages/Page2SecretGarden';
 import { PageNumber } from './types';
-import { soundEngine } from './utils/soundEngine';
 
 const Page3HeartArrowReveal = lazy(() =>
   import('./pages/Page3HeartArrowReveal').then((m) => ({ default: m.Page3HeartArrowReveal }))
@@ -25,8 +24,11 @@ const Page7ParticlePortrait = lazy(() =>
 const Page8SpecialVideo = lazy(() =>
   import('./pages/Page8SpecialVideo').then((m) => ({ default: m.Page8SpecialVideo }))
 );
-const Page9FinalLetter = lazy(() =>
-  import('./pages/Page9FinalLetter').then((m) => ({ default: m.Page9FinalLetter }))
+const Page9SecondVideo = lazy(() =>
+  import('./pages/Page9SecondVideo').then((m) => ({ default: m.Page9SecondVideo }))
+);
+const Page10FinalLetter = lazy(() =>
+  import('./pages/Page10FinalLetter').then((m) => ({ default: m.Page10FinalLetter }))
 );
 
 interface ErrorBoundaryState {
@@ -72,11 +74,9 @@ class SafeErrorBoundary extends Component<{ children: ReactNode; onRecover: () =
 export function App() {
   const [currentPage, setCurrentPage] = useState<PageNumber>(1);
   const [cycleKey, setCycleKey] = useState<number>(1);
-  const [musicPlaying, setMusicPlaying] = useState<boolean>(false);
 
-  // Local preview URLs in case user attaches portrait/video interactively before saving into public/assets/
+  // Local portrait preview URL until the selected image is saved into public/assets/
   const [customPortraitUrl, setCustomPortraitUrl] = useState<string | null>(null);
-  const [customVideoUrl, setCustomVideoUrl] = useState<string | null>(null);
 
   // Proactively preload the next page module so transitions are instantaneous
   useEffect(() => {
@@ -90,10 +90,11 @@ export function App() {
       // Preload Abi's portrait cleanly on Page 6 before Page 7 mounts
       const base = import.meta.env.BASE_URL || './';
       const img = new Image();
-      img.src = `${base}assets/abi-portrait.jpg`;
+      img.src = `${base}assets/abi-portrait.png`;
     }
     else if (currentPage === 7) void import('./pages/Page8SpecialVideo');
-    else if (currentPage === 8) void import('./pages/Page9FinalLetter');
+    else if (currentPage === 8) void import('./pages/Page9SecondVideo');
+    else if (currentPage === 9) void import('./pages/Page10FinalLetter');
   }, [currentPage]);
 
   // Transition overlays
@@ -105,11 +106,6 @@ export function App() {
   } | null>(null);
 
   const isTransitioning = flowerTarget !== null || particleTransition !== null;
-
-  const handleToggleMusic = () => {
-    const next = soundEngine.toggleMusic();
-    setMusicPlaying(next);
-  };
 
   const triggerFlowerTransitionTo = useCallback(
     (target: PageNumber) => {
@@ -139,7 +135,8 @@ export function App() {
     currentPage === 4 ||
     currentPage === 6 ||
     currentPage === 7 ||
-    currentPage === 8;
+    currentPage === 8 ||
+    currentPage === 9;
 
   const fallbackBg = isDarkThemePage ? '#0d060c' : '#ffd6e8';
 
@@ -149,14 +146,9 @@ export function App() {
         className="relative min-h-dvh w-full overflow-x-hidden"
         style={{ backgroundColor: fallbackBg }}
       >
-        {/* Subtle Optional Background Music Toggle */}
-        <MusicToggle
-          isPlaying={musicPlaying}
-          onToggle={handleToggleMusic}
-          darkTheme={isDarkThemePage}
-        />
+        <MusicToggle darkTheme={isDarkThemePage} />
 
-        {/* Exact 9-Page Connected Flow: 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 -> 9 -> 1 */}
+        {/* 10-page connected flow: 1 -> ... -> 10 -> 1 */}
         <Suspense
           fallback={
             <div
@@ -222,17 +214,22 @@ export function App() {
             <Page8SpecialVideo
               disabled={isTransitioning}
               onNext={() => triggerFlowerTransitionTo(9)}
-              customVideoUrl={customVideoUrl}
-              onSelectCustomVideo={setCustomVideoUrl}
             />
           )}
 
           {currentPage === 9 && (
-            <Page9FinalLetter onRestartToPage1={handleRestartToPage1} />
+            <Page9SecondVideo
+              disabled={isTransitioning}
+              onNext={() => triggerFlowerTransitionTo(10)}
+            />
+          )}
+
+          {currentPage === 10 && (
+            <Page10FinalLetter onRestartToPage1={handleRestartToPage1} />
           )}
         </Suspense>
 
-        {/* 2-Second 3-Flower Full-Screen Coverage Transition (Pages 1->2 & 8->9) */}
+        {/* 2-second 3-flower full-screen transitions */}
         <FlowerTransition
           active={flowerTarget !== null}
           onCovered={() => {

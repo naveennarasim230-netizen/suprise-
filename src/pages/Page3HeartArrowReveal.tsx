@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Page3HeartArrowRevealProps {
   onComplete: () => void;
@@ -53,7 +52,6 @@ export const Page3HeartArrowReveal: React.FC<Page3HeartArrowRevealProps> = ({ on
   // SCENE 1 -> Nano-particle disintegration of the giant white heart
   const handleHeartClick = () => {
     if (scene !== 'white-heart') return;
-    soundEngine.playSparkle(660);
     setScene('exploding-heart');
   };
 
@@ -306,7 +304,6 @@ export const Page3HeartArrowReveal: React.FC<Page3HeartArrowRevealProps> = ({ on
         arrowPos = { x: anchor.x, y: anchor.y };
         arrowAngle = Math.atan2(arrowVel.y, arrowVel.x);
         arrowState = 'flying';
-        soundEngine.playBowRelease();
       } else {
         pullX = anchor.x;
         pullY = anchor.y;
@@ -567,7 +564,6 @@ export const Page3HeartArrowReveal: React.FC<Page3HeartArrowRevealProps> = ({ on
             hitTime = now;
             setFlashOpacity(0.85);
             flashTimer = window.setTimeout(() => setFlashOpacity(0), 260);
-            soundEngine.playChimeSuccess();
 
             // Red & white particle burst
             for (let p = 0; p < 160; p++) {
@@ -682,8 +678,6 @@ export const Page3HeartArrowReveal: React.FC<Page3HeartArrowRevealProps> = ({ on
   // SCENE 3 -> Exactly 4 seconds Big Birthday Reveal, then particle sweep to Page 4
   useEffect(() => {
     if (scene !== 'birthday-reveal') return;
-    soundEngine.playChimeSuccess();
-
     const sweepTimer = window.setTimeout(() => {
       setSweepParticlesActive(true);
     }, 3350);

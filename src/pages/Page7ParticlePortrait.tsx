@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ImagePlus } from 'lucide-react';
 import { FlowerButton } from '../components/FlowerButton';
-import { soundEngine } from '../utils/soundEngine';
 
 interface Page7ParticlePortraitProps {
   onNext: () => void;
@@ -31,8 +30,8 @@ interface AmbientWhiteParticle {
 
 const BASE = import.meta.env.BASE_URL || '/';
 const PORTRAIT_ASSET_CANDIDATES = [
-  `${BASE}assets/abi-portrait.jpg`,
   `${BASE}assets/abi-portrait.png`,
+  `${BASE}assets/abi-portrait.jpg`,
   `${BASE}assets/abi-portrait.jpeg`,
   `${BASE}assets/abi-portrait.webp`,
   `${BASE}abi-portrait.jpg`,
@@ -388,7 +387,6 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
 
       if (progress >= 1 && !doneNotified) {
         doneNotified = true;
-        soundEngine.playSparkle(880);
         setRevealDone(true);
       }
 
@@ -440,7 +438,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
           <p className="mt-2 text-xs leading-relaxed text-white/80 sm:text-sm">
             Place Abi&apos;s photo at{' '}
             <code className="rounded bg-white/15 px-1.5 py-0.5 text-white">
-              public/assets/abi-portrait.jpg
+              public/assets/abi-portrait.png
             </code>{' '}
             (or <code className="rounded bg-white/15 px-1.5 py-0.5">.png</code>), or select her
             photograph below to launch the 3-second particle portrait reveal now:
