@@ -79,6 +79,7 @@ Keep smiling, keep being your wonderful self, and never forget how special you a
 With a thousand beautiful memories waiting to be made,
 
 Someone who treasures you more than words can explain. 💗`;
+const LETTER_SIGNATURE_START = 'Someone who treasures you';
 
 function createBlossomSprite(type: 0 | 1): HTMLCanvasElement {
   const size = 96;
@@ -562,7 +563,7 @@ export const Page4FeelingTree: React.FC<Page4FeelingTreeProps> = ({
     if (!showLetterBox) return;
     let index = 0;
     const interval = window.setInterval(() => {
-      index = Math.min(LETTER_TEXT.length, index + 2);
+      index = Math.min(LETTER_TEXT.length, index + 1);
       setTypedLength(index);
       if (scrollRef.current) {
         scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
@@ -571,12 +572,16 @@ export const Page4FeelingTree: React.FC<Page4FeelingTreeProps> = ({
         window.clearInterval(interval);
         setLetterDone(true);
       }
-    }, 24);
+    }, 12);
 
     return () => window.clearInterval(interval);
   }, [showLetterBox]);
 
   const visibleText = LETTER_TEXT.slice(0, typedLength);
+  const signatureStart = visibleText.indexOf(LETTER_SIGNATURE_START);
+  const visibleLetterBody =
+    signatureStart === -1 ? visibleText : visibleText.slice(0, signatureStart);
+  const visibleSignature = signatureStart === -1 ? '' : visibleText.slice(signatureStart);
 
   return (
     <div
@@ -608,8 +613,13 @@ export const Page4FeelingTree: React.FC<Page4FeelingTreeProps> = ({
                 ref={scrollRef}
                 className="romantic-scroll max-h-[42dvh] overflow-y-auto pr-2 md:max-h-[58dvh]"
               >
-                <p className="font-hand whitespace-pre-wrap text-base leading-[1.65] text-white sm:text-lg sm:leading-relaxed md:text-[21px]">
-                  {visibleText}
+                <p className="font-letter whitespace-pre-wrap text-lg leading-[1.72] text-white sm:text-xl md:text-[22px]">
+                  {visibleLetterBody}
+                  {visibleSignature && (
+                    <span className="font-script text-2xl font-semibold leading-none sm:text-3xl">
+                      {visibleSignature}
+                    </span>
+                  )}
                   {!letterDone && (
                     <span className="animate-cursor ml-0.5 inline-block h-5 w-0.5 bg-pink-200 align-middle shadow-[0_0_8px_#ffffff]" />
                   )}

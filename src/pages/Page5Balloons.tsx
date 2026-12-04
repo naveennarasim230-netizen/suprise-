@@ -276,7 +276,7 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
           Four Balloons, Four Little Surprises 🎈💗
         </h1>
         {!showFinalBox && (
-          <p className="font-hand mt-2 text-lg text-[#7c2b52] sm:text-2xl">
+          <p className="font-body mt-2 text-sm leading-relaxed text-[#7c2b52] sm:text-base">
             Touch each special balloon in the center to pop it, Abi! ({poppedIds.length}/4 popped) ✨
           </p>
         )}
@@ -422,7 +422,7 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
             </h2>
 
             <p
-              className="font-hand mt-5 animate-fade-in-up text-xl leading-relaxed text-[#702045] sm:text-2xl"
+              className="font-body mt-5 animate-fade-in-up text-base leading-relaxed text-[#702045] sm:text-lg"
               style={{ animationDelay: '0.25s' }}
             >
               You make ordinary moments feel extraordinary, and your presence makes every little
@@ -430,7 +430,7 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
             </p>
 
             <p
-              className="font-hand mt-4 animate-fade-in-up text-xl leading-relaxed text-[#702045] sm:text-2xl"
+              className="font-body mt-4 animate-fade-in-up text-base leading-relaxed text-[#702045] sm:text-lg"
               style={{ animationDelay: '0.5s' }}
             >
               Today is your day, and I hope it brings you a thousand reasons to smile! 🎂🌸
@@ -443,7 +443,7 @@ export const Page5Balloons: React.FC<Page5BalloonsProps> = ({
           {hasPoppedAtLeastOne && (
             <div className="flex flex-col items-center gap-2.5 animate-fade-in-up">
               {canProceed ? (
-                <p className="font-hand text-xl font-bold text-[#9c1d57] sm:text-2xl">
+                <p className="font-script text-2xl font-semibold text-[#9c1d57] sm:text-3xl">
                   Ready for another little surprise, Abi? 🥹💕
                 </p>
               ) : (

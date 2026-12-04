@@ -237,7 +237,7 @@ export const Page8SpecialVideo: React.FC<Page8SpecialVideoProps> = ({
         </div>
 
         {/* Message Below Video */}
-        <p className="font-hand absolute right-4 bottom-[calc(9rem+env(safe-area-inset-bottom))] left-4 z-20 mx-auto max-w-2xl animate-fade-in-up text-lg leading-relaxed text-pink-100/95 sm:text-2xl">
+        <p className="font-body absolute right-4 bottom-[calc(9rem+env(safe-area-inset-bottom))] left-4 z-20 mx-auto max-w-2xl animate-fade-in-up text-base leading-relaxed text-pink-100/95 sm:text-lg">
           Every second of this little surprise was meant to bring a smile to your face. I hope you
           enjoy it as much as I enjoyed creating it for you. ❤️
         </p>

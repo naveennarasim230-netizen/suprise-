@@ -44,6 +44,7 @@ I'll still look for you first. ✨❤️
 
 With all the feelings I couldn't fit into these little pages,
 Someone who is really glad to have you in this universe. 🥹💗`;
+const FINAL_LETTER_SIGNATURE_START = 'Someone who is really glad';
 
 interface FinaleParticle {
   x: number;
@@ -70,6 +71,7 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
   const timeoutIdsRef = useRef<Set<number>>(new Set());
   const onRestartRef = useRef(onRestartToPage1);
   onRestartRef.current = onRestartToPage1;
+  const visibleLetter = FINAL_LETTER_TEXT.slice(0, typedLength);
 
   const scheduleTimeout = (callback: () => void, delay: number) => {
     let timeoutId = 0;
@@ -79,6 +81,12 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
     }, delay);
     timeoutIdsRef.current.add(timeoutId);
   };
+
+  const signatureStart = visibleLetter.indexOf(FINAL_LETTER_SIGNATURE_START);
+  const visibleLetterBody =
+    signatureStart === -1 ? visibleLetter : visibleLetter.slice(0, signatureStart);
+  const visibleSignature =
+    signatureStart === -1 ? '' : visibleLetter.slice(signatureStart);
 
   useEffect(
     () => () => {
@@ -116,7 +124,7 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
     if (phase !== 'reading') return;
     let index = 0;
     const interval = window.setInterval(() => {
-      index = Math.min(FINAL_LETTER_TEXT.length, index + 2);
+      index = Math.min(FINAL_LETTER_TEXT.length, index + 1);
       setTypedLength(index);
       if (letterScrollRef.current) {
         letterScrollRef.current.scrollTop = letterScrollRef.current.scrollHeight;
@@ -125,7 +133,7 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
         window.clearInterval(interval);
         setLetterDone(true);
       }
-    }, 22);
+    }, 11);
 
     return () => window.clearInterval(interval);
   }, [phase]);
@@ -229,8 +237,6 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
     return () => window.cancelAnimationFrame(rafId);
   }, [phase]);
 
-  const visibleLetter = FINAL_LETTER_TEXT.slice(0, typedLength);
-
   return (
     <div
       className="relative flex min-h-dvh w-full flex-col items-center justify-center overflow-x-hidden px-4 py-8 sm:px-6 sm:py-10"
@@ -285,7 +291,9 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
                   }}
                 >
                   <div className="h-full w-full rounded-lg border border-dashed border-pink-200/80 p-3 text-left">
-                    <p className="font-hand text-base text-[#8f2d58]">To My Special Abi mah... 💗</p>
+                    <p className="font-script text-lg font-semibold text-[#8f2d58]">
+                      To My Special Abi mah... 💗
+                    </p>
                     <div className="mt-2 space-y-1.5 opacity-55">
                       <div className="h-1.5 w-4/5 rounded bg-pink-200" />
                       <div className="h-1.5 w-3/5 rounded bg-pink-200" />
@@ -389,7 +397,7 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
             </button>
           </div>
 
-          <p className="font-hand text-2xl font-semibold text-[#8c2754] sm:text-3xl">
+          <p className="font-script text-2xl font-semibold text-[#8c2754] sm:text-3xl">
             I saved something special just for you. ✨
           </p>
           <p className="mt-2 animate-pulse rounded-full bg-white/70 px-5 py-1.5 text-sm font-bold text-[#a6225c] shadow-sm backdrop-blur-sm">
@@ -423,8 +431,13 @@ export const Page10FinalLetter: React.FC<Page10FinalLetterProps> = ({ onRestartT
               ref={letterScrollRef}
               className="romantic-scroll max-h-[56dvh] overscroll-contain overflow-y-auto overflow-x-hidden pr-2 text-left sm:max-h-[60dvh]"
             >
-              <p className="font-hand whitespace-pre-wrap break-words text-lg leading-relaxed text-[#5c1b39] sm:text-xl md:text-2xl">
-                {visibleLetter}
+              <p className="font-letter whitespace-pre-wrap break-words text-lg leading-[1.72] text-[#5c1b39] sm:text-xl md:text-[22px]">
+                {visibleLetterBody}
+                {visibleSignature && (
+                  <span className="font-script text-2xl font-semibold leading-none sm:text-3xl">
+                    {visibleSignature}
+                  </span>
+                )}
                 {!letterDone && (
                   <span className="animate-cursor ml-0.5 inline-block h-5 w-0.5 bg-pink-500 align-middle" />
                 )}

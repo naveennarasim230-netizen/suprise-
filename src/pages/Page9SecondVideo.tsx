@@ -200,7 +200,7 @@ export const Page9SecondVideo: React.FC<Page9SecondVideoProps> = ({
           </button>
         )}
 
-        <p className="font-hand absolute right-4 bottom-[calc(9rem+env(safe-area-inset-bottom))] left-4 z-20 mx-auto max-w-2xl animate-fade-in-up text-lg leading-relaxed text-pink-100/95 sm:text-2xl">
+        <p className="font-body absolute right-4 bottom-[calc(9rem+env(safe-area-inset-bottom))] left-4 z-20 mx-auto max-w-2xl animate-fade-in-up text-base leading-relaxed text-pink-100/95 sm:text-lg">
           One more little memory to keep close to your heart. ❤️
         </p>
 

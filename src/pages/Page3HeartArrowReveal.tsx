@@ -791,7 +791,10 @@ export const Page3HeartArrowReveal: React.FC<Page3HeartArrowRevealProps> = ({ on
                   '0 0 24px rgba(255, 255, 255, 0.85), 0 0 54px rgba(255, 210, 218, 0.6)'
               }}
             >
-              TO MY LOVE ❤️
+              <span className="font-luxury animate-romantic-emphasis inline-block">
+                TO MY LOVE
+              </span>{' '}
+              ❤️
             </h2>
           </div>
 

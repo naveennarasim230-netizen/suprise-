@@ -16,4 +16,8 @@ The website's media is served from `public/assets/` and is copied into the produ
    - The persistent player requests Song 1 when the Page 1 countdown begins. If the browser blocks autoplay, it prompts the visitor to press Play.
    - Playback cycles through all three songs and continues across page changes; the controls are Play, Pause, and Next.
 
+4. **Typography**
+   - Google Fonts are loaded in `index.html`: Playfair Display for headings, Cormorant Garamond for letters, Bodoni Moda for selected highlights, Allura for signatures and short affectionate lines, and Manrope for supporting text.
+   - Font stacks and responsive letter spacing are defined in `src/index.css`, with system fallbacks for offline or blocked font requests.
+
 Deploy the generated `dist/` output to make these assets available to visitors. A local preview cannot verify a remote deployment; check the deployed HTTPS asset URLs after publishing.

@@ -1,10 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
-  --font-script: 'Great Vibes', 'Dancing Script', 'Brush Script MT', cursive;
-  --font-hand: 'Dancing Script', 'Segoe Script', cursive;
-  --font-body: 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-letter: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-luxury: 'Bodoni Moda', Didot, 'Times New Roman', serif;
+  --font-script: 'Allura', 'Segoe Script', cursive;
+  --font-body: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 *,
@@ -22,6 +23,7 @@ body,
   min-height: 100dvh;
   overflow-x: hidden;
   font-family: var(--font-body);
+  font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
@@ -38,18 +40,37 @@ body {
 
 .font-script {
   font-family: var(--font-script);
+  font-synthesis: weight;
 }
 
-.font-hand {
-  font-family: var(--font-hand);
+.font-letter {
+  font-family: var(--font-letter);
+  font-feature-settings: 'kern' 1;
+  letter-spacing: 0.005em;
+}
+
+.font-luxury {
+  font-family: var(--font-luxury);
+  font-weight: 600;
+  letter-spacing: 0.035em;
 }
 
 .font-body {
   font-family: var(--font-body);
 }
 
+h1.font-display:not(.animate-fade-in-up):not(.animate-countdown-pop),
+h2.font-display:not(.animate-fade-in-up):not(.animate-countdown-pop) {
+  animation: typographyFadeIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  text-wrap: balance;
+}
+
+.animate-romantic-emphasis {
+  animation: romanticEmphasisIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
 .page4-letter-box {
-  padding: 1.5rem;
+  padding: 1.5rem 1.25rem;
 }
 
 .page9-final-letter-box {
@@ -66,9 +87,40 @@ body {
   }
 }
 
+@keyframes typographyFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes romanticEmphasisIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (min-width: 768px) {
   .page4-letter-box {
     padding: 2rem 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  h1.font-display:not(.animate-fade-in-up):not(.animate-countdown-pop),
+  h2.font-display:not(.animate-fade-in-up):not(.animate-countdown-pop),
+  .animate-romantic-emphasis {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms;
   }
 }
 

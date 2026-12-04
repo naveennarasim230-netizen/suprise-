@@ -204,7 +204,7 @@ export const Page2SecretGarden: React.FC<Page2SecretGardenProps> = ({
         >
           Welcome to My Secret Garden, Abi! 🌸💗
         </h1>
-        <p className="font-hand mt-3 max-w-xl text-xl leading-relaxed text-[#7c2b52] sm:text-2xl">
+        <p className="font-body mt-3 max-w-xl text-base leading-relaxed text-[#7c2b52] sm:text-lg">
           Some surprises are too special to be opened by everyone. This little world is just for
           you, my love. 🥹💕
         </p>
@@ -306,7 +306,7 @@ export const Page2SecretGarden: React.FC<Page2SecretGardenProps> = ({
           {/* Unlocked State & Flower CONTINUE Button */}
           {unlocked && (
             <div className="mt-6 flex flex-col items-center gap-3 animate-fade-in-up">
-              <p className="font-hand text-2xl font-bold text-[#a21c58] sm:text-3xl">
+              <p className="font-script text-3xl font-semibold text-[#a21c58] sm:text-4xl">
                 Yayyy! You found the secret, my love! 🥹💖
               </p>
               <FlowerButton
@@ -323,7 +323,7 @@ export const Page2SecretGarden: React.FC<Page2SecretGardenProps> = ({
 
       {/* Bottom Animated Romantic Message */}
       <footer className="relative z-20 max-w-xl text-center animate-float-gentle">
-        <p className="font-hand text-lg font-semibold text-[#8c2754] sm:text-xl">
+        <p className="font-script text-2xl font-semibold text-[#8c2754] sm:text-3xl">
           A little secret, a little love, and a whole lot of surprises waiting for you... 🎀💗
         </p>
       </footer>

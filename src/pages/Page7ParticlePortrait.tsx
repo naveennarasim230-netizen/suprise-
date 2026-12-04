@@ -500,7 +500,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
 
           {showMsg2 && (
             <p
-              className="font-hand animate-fade-in-up text-xl font-semibold text-white sm:text-2xl"
+              className="font-script animate-fade-in-up text-2xl font-semibold text-white sm:text-3xl"
               style={{ textShadow: '0 0 22px rgba(255, 255, 255, 0.6)' }}
             >
               You&apos;re one of my favourite sights in this little world. 🤍

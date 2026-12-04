@@ -322,7 +322,7 @@ export const Page6CakeMagic: React.FC<Page6CakeMagicProps> = ({
               >
                 A LITTLE CAKE, MADE WITH A LOT OF LOVE 🎂
               </h1>
-              <p className="font-hand mt-2 max-w-xl text-lg text-pink-200 sm:text-2xl">
+              <p className="font-body mt-2 max-w-xl text-base leading-relaxed text-pink-200 sm:text-lg">
                 Because someone as special as you deserves the sweetest celebration, Abi! 🥹💗
               </p>
             </header>
@@ -359,7 +359,7 @@ export const Page6CakeMagic: React.FC<Page6CakeMagicProps> = ({
                 >
                   Make a wish, my birthday girl! 🌟
                 </h2>
-                <p className="font-hand mt-1.5 text-lg text-pink-100 sm:text-2xl">
+                <p className="font-body mt-1.5 text-base leading-relaxed text-pink-100 sm:text-lg">
                   May every little dream in your heart find its way to becoming something beautiful.
                   💗
                 </p>

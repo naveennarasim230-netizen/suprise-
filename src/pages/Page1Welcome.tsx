@@ -71,7 +71,7 @@ export const Page1Welcome: React.FC<Page1WelcomeProps> = ({
           Happy Birthday, My Beautiful Abi! 🎂💖
         </h1>
 
-        <p className="font-hand mt-4 max-w-2xl text-xl leading-relaxed text-[#7c2b52] sm:text-2xl md:text-3xl">
+        <p className="font-body mt-4 max-w-2xl text-base leading-relaxed text-[#7c2b52] sm:text-lg md:text-xl">
           Today is not just your birthday... it&apos;s the day my favourite person came into this
           world. 🦋
         </p>
