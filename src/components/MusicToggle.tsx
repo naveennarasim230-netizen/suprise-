@@ -1,24 +1,54 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Music, Pause, Play, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Pause, Play, SkipForward } from 'lucide-react';
 
 interface MusicToggleProps {
+  countdownStarted: boolean;
   darkTheme?: boolean;
 }
 
 const BASE = import.meta.env.BASE_URL || '/';
 const TRACKS = [
-  { name: 'Song 1', src: `${BASE}assets/song1.mp3` },
-  { name: 'Song 2', src: `${BASE}assets/song2.mp3` },
-  { name: 'Song 3', src: `${BASE}assets/song3.mp3` }
+  `${BASE}assets/song1.mp3`,
+  `${BASE}assets/song2.mp3`,
+  `${BASE}assets/song3.mp3`
 ];
 
-export const MusicToggle: React.FC<MusicToggleProps> = ({ darkTheme = false }) => {
+export const MusicToggle: React.FC<MusicToggleProps> = ({
+  countdownStarted,
+  darkTheme = false
+}) => {
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const autoplayAttemptedRef = useRef(false);
   const resumeAfterTrackChangeRef = useRef(false);
+  const playRequestRef = useRef(0);
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [needsPlayPrompt, setNeedsPlayPrompt] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const playCurrentTrack = useCallback(async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const requestId = ++playRequestRef.current;
+    setError(null);
+    try {
+      await audio.play();
+      if (requestId === playRequestRef.current) {
+        setIsPlaying(true);
+        setNeedsPlayPrompt(false);
+      }
+    } catch (playError) {
+      if (requestId !== playRequestRef.current) return;
+      setIsPlaying(false);
+      if (playError instanceof DOMException && playError.name === 'NotAllowedError') {
+        setNeedsPlayPrompt(true);
+        return;
+      }
+      setError('Music could not be played. Try pressing Play.');
+      console.error('Background music could not be played:', playError);
+    }
+  }, []);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -29,136 +59,106 @@ export const MusicToggle: React.FC<MusicToggleProps> = ({ darkTheme = false }) =
 
     if (resumeAfterTrackChangeRef.current) {
       resumeAfterTrackChangeRef.current = false;
-      void audio.play().then(
-        () => setIsPlaying(true),
-        (playError: unknown) => {
-          setIsPlaying(false);
-          setError('Music could not be played. Try pressing Play again.');
-          console.error('Background music could not be played:', playError);
-        }
-      );
+      void playCurrentTrack();
     }
-  }, [trackIndex]);
+  }, [playCurrentTrack, trackIndex]);
 
-  const handlePlayPause = async () => {
-    const audio = audioRef.current;
-    if (!audio) return;
+  useEffect(() => {
+    if (!countdownStarted || autoplayAttemptedRef.current) return;
+    autoplayAttemptedRef.current = true;
+    void playCurrentTrack();
+  }, [countdownStarted, playCurrentTrack]);
 
-    if (isPlaying) {
-      audio.pause();
-      setIsPlaying(false);
-      return;
-    }
-
-    setError(null);
-    try {
-      await audio.play();
-      setIsPlaying(true);
-    } catch (playError) {
-      setIsPlaying(false);
-      setError('Music could not be played. Try pressing Play again.');
-      console.error('Background music could not be played:', playError);
-    }
+  const handlePause = () => {
+    playRequestRef.current += 1;
+    resumeAfterTrackChangeRef.current = false;
+    audioRef.current?.pause();
+    setIsPlaying(false);
+    setNeedsPlayPrompt(false);
   };
 
-  const selectTrack = (nextIndex: number) => {
-    if (nextIndex === trackIndex) return;
+  const advanceTrack = (resumePlayback: boolean) => {
     const audio = audioRef.current;
-    resumeAfterTrackChangeRef.current = isPlaying;
+    resumeAfterTrackChangeRef.current = resumePlayback;
     audio?.pause();
+    if (audio && audio.readyState > 0) audio.currentTime = 0;
     setIsPlaying(false);
     setError(null);
-    setTrackIndex(nextIndex);
-  };
-
-  const handleMuteToggle = () => {
-    const nextMuted = !isMuted;
-    if (audioRef.current) audioRef.current.muted = nextMuted;
-    setIsMuted(nextMuted);
-  };
-
-  const moveTrack = (offset: number) => {
-    selectTrack((trackIndex + offset + TRACKS.length) % TRACKS.length);
+    setTrackIndex((index) => (index + 1) % TRACKS.length);
   };
 
   return (
     <div
-      className={`fixed top-3 right-3 z-40 w-[min(19rem,calc(100vw-1.5rem))] rounded-2xl border p-3 shadow-xl backdrop-blur-xl sm:top-4 sm:right-4 ${
+      className={`fixed bottom-4 left-4 z-40 rounded-full border p-1.5 shadow-lg backdrop-blur-xl sm:bottom-6 sm:left-6 ${
         darkTheme
-          ? 'border-white/20 bg-[#1a0b14]/90 text-white'
+          ? 'border-white/20 bg-[#1a0b14]/85 text-white'
           : 'border-pink-200/90 bg-white/90 text-[#8c2754]'
       }`}
+      style={{
+        bottom: 'calc(1rem + env(safe-area-inset-bottom))',
+        left: 'calc(1rem + env(safe-area-inset-left))'
+      }}
     >
       <audio
         ref={audioRef}
-        src={TRACKS[trackIndex].src}
+        src={TRACKS[trackIndex]}
         preload="none"
-        muted={isMuted}
-        onEnded={() => moveTrack(1)}
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => advanceTrack(true)}
         onError={() => {
           setIsPlaying(false);
-          setError(`${TRACKS[trackIndex].name} could not be loaded.`);
+          setError('A background music file could not be loaded.');
+          console.error(`Background music failed to load: ${TRACKS[trackIndex]}`);
         }}
       />
-      <div className="flex items-center justify-between gap-2">
-        <label className="flex min-w-0 items-center gap-2 text-xs font-semibold">
-          <Music className="h-4 w-4 shrink-0 text-pink-500" aria-hidden="true" />
-          <span className="sr-only">Select background music</span>
-          <select
-            value={trackIndex}
-            onChange={(event) => selectTrack(Number(event.target.value))}
-            className={`min-w-0 cursor-pointer rounded-lg border px-2 py-1.5 outline-none ${
-              darkTheme
-                ? 'border-white/20 bg-[#25121d] text-white'
-                : 'border-pink-200 bg-white text-[#8c2754]'
-            }`}
-            aria-label="Select background music"
-          >
-            {TRACKS.map((track, index) => (
-              <option key={track.src} value={index}>
-                {track.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="flex shrink-0 items-center gap-1">
-          <button
-            type="button"
-            onClick={() => moveTrack(-1)}
-            aria-label="Previous song"
-            className="rounded-full p-2 transition hover:bg-pink-500/15"
-          >
-            <SkipBack className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={handlePlayPause}
-            aria-label={isPlaying ? 'Pause background music' : 'Play background music'}
-            className="rounded-full bg-pink-500 p-2 text-white transition hover:bg-pink-600"
-          >
-            {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-          </button>
-          <button
-            type="button"
-            onClick={() => moveTrack(1)}
-            aria-label="Next song"
-            className="rounded-full p-2 transition hover:bg-pink-500/15"
-          >
-            <SkipForward className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={handleMuteToggle}
-            aria-label={isMuted ? 'Unmute background music' : 'Mute background music'}
-            className="rounded-full p-2 transition hover:bg-pink-500/15"
-          >
-            {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-          </button>
-        </div>
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={() => void playCurrentTrack()}
+          disabled={isPlaying}
+          aria-label="Play background music"
+          title="Play"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-pink-500 text-white shadow-sm transition hover:bg-pink-600 active:scale-95 disabled:cursor-default disabled:opacity-45 sm:h-12 sm:w-12"
+        >
+          <Play className="h-5 w-5" fill="currentColor" />
+        </button>
+        <button
+          type="button"
+          onClick={handlePause}
+          disabled={!isPlaying}
+          aria-label="Pause background music"
+          title="Pause"
+          className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition active:scale-95 disabled:cursor-default disabled:opacity-45 sm:h-12 sm:w-12 ${
+            darkTheme ? 'hover:bg-white/15' : 'hover:bg-pink-100'
+          }`}
+        >
+          <Pause className="h-5 w-5" fill="currentColor" />
+        </button>
+        <button
+          type="button"
+          onClick={() => advanceTrack(isPlaying)}
+          aria-label="Next song"
+          title="Next song"
+          className={`flex h-11 w-11 cursor-pointer items-center justify-center rounded-full transition hover:bg-pink-500/15 active:scale-95 sm:h-12 sm:w-12 ${
+            darkTheme ? 'text-white' : 'text-[#8c2754]'
+          }`}
+        >
+          <SkipForward className="h-5 w-5" fill="currentColor" />
+        </button>
       </div>
-      {error && (
-        <p role="status" className="mt-2 text-xs text-rose-600">
-          {error}
+      {(needsPlayPrompt || error) && (
+        <p
+          role={error ? 'alert' : 'status'}
+          className={`absolute bottom-full left-0 mb-2 max-w-56 rounded-xl px-3 py-2 text-xs shadow-lg backdrop-blur-xl ${
+            darkTheme
+              ? 'border border-white/15 bg-[#1a0b14]/90 text-pink-100'
+              : 'border border-pink-200 bg-white/95 text-[#8c2754]'
+          }`}
+        >
+          {error ?? 'Tap Play to enable music.'}
         </p>
       )}
     </div>

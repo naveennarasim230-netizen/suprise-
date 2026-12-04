@@ -4,16 +4,22 @@ import { FlowerButton } from '../components/FlowerButton';
 
 interface Page1WelcomeProps {
   onNext: () => void;
+  onCountdownStart: () => void;
   disabled?: boolean;
 }
 
-export const Page1Welcome: React.FC<Page1WelcomeProps> = ({ onNext, disabled = false }) => {
+export const Page1Welcome: React.FC<Page1WelcomeProps> = ({
+  onNext,
+  onCountdownStart,
+  disabled = false
+}) => {
   const [secondsLeft, setSecondsLeft] = useState<number>(10);
   const [clicked, setClicked] = useState<boolean>(false);
 
   useEffect(() => {
     setSecondsLeft(10);
     setClicked(false);
+    onCountdownStart();
     const startTime = performance.now();
 
     const interval = window.setInterval(() => {
@@ -26,7 +32,7 @@ export const Page1Welcome: React.FC<Page1WelcomeProps> = ({ onNext, disabled = f
     }, 200);
 
     return () => window.clearInterval(interval);
-  }, []);
+  }, [onCountdownStart]);
 
   const isFinished = secondsLeft === 0;
 

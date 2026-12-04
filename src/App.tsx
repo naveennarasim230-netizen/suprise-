@@ -74,9 +74,14 @@ class SafeErrorBoundary extends Component<{ children: ReactNode; onRecover: () =
 export function App() {
   const [currentPage, setCurrentPage] = useState<PageNumber>(1);
   const [cycleKey, setCycleKey] = useState<number>(1);
+  const [countdownStarted, setCountdownStarted] = useState<boolean>(false);
 
   // Local portrait preview URL until the selected image is saved into public/assets/
   const [customPortraitUrl, setCustomPortraitUrl] = useState<string | null>(null);
+
+  const handleCountdownStart = useCallback(() => {
+    setCountdownStarted(true);
+  }, []);
 
   // Proactively preload the next page module so transitions are instantaneous
   useEffect(() => {
@@ -146,7 +151,7 @@ export function App() {
         className="relative min-h-dvh w-full overflow-x-hidden"
         style={{ backgroundColor: fallbackBg }}
       >
-        <MusicToggle darkTheme={isDarkThemePage} />
+        <MusicToggle countdownStarted={countdownStarted} darkTheme={isDarkThemePage} />
 
         {/* 10-page connected flow: 1 -> ... -> 10 -> 1 */}
         <Suspense
@@ -161,6 +166,7 @@ export function App() {
             <Page1Welcome
               key={`page1-${cycleKey}`}
               disabled={isTransitioning}
+              onCountdownStart={handleCountdownStart}
               onNext={() => triggerFlowerTransitionTo(2)}
             />
           )}

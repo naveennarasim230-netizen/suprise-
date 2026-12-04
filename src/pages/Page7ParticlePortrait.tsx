@@ -51,8 +51,8 @@ function preprocessPortraitImage(
   viewportW: number,
   viewportH: number
 ): ProcessedPortrait {
-  const maxBoxW = Math.min(380, viewportW * 0.82);
-  const maxBoxH = Math.min(440, viewportH * 0.54);
+  const maxBoxW = Math.min(img.naturalWidth, viewportW * 0.96, 1400);
+  const maxBoxH = Math.min(img.naturalHeight, viewportH * 0.58, 900);
   const aspect = img.naturalWidth / Math.max(1, img.naturalHeight);
 
   let displayW = maxBoxW;
@@ -61,8 +61,8 @@ function preprocessPortraitImage(
     displayH = maxBoxH;
     displayW = displayH * aspect;
   }
-  displayW = Math.max(180, Math.round(displayW));
-  displayH = Math.max(180, Math.round(displayH));
+  displayW = Math.max(1, Math.round(displayW));
+  displayH = Math.max(1, Math.round(displayH));
 
   // Work canvas for exact image pixel processing
   const srcCanvas = document.createElement('canvas');
@@ -144,7 +144,7 @@ function preprocessPortraitImage(
   // Sample thousands of particles directly from Abi's processed portrait pixels
   const particles: PortraitParticle[] = [];
   const originX = (viewportW - displayW) / 2;
-  const originY = Math.max(54, (viewportH - displayH) / 2 - 42);
+  const originY = Math.max(12, (viewportH * 0.62 - displayH) / 2);
   const stride = viewportW < 640 ? 4 : 3;
   const maxParticles = viewportW < 640 ? 3200 : 4800;
 
@@ -200,6 +200,23 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
   const [showMsg2, setShowMsg2] = useState<boolean>(false);
   const [showNext, setShowNext] = useState<boolean>(false);
   const [clickedNext, setClickedNext] = useState<boolean>(false);
+  const [viewportRevision, setViewportRevision] = useState<number>(0);
+
+  useEffect(() => {
+    let resizeTimer = 0;
+    const handleResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        setViewportRevision((revision) => revision + 1);
+      }, 120);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, []);
 
   // Load actual project asset (or custom preview photo if chosen)
   useEffect(() => {
@@ -275,7 +292,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
     // Pre-process immediately before starting reveal timer so zero delay occurs during animation
     const processed = preprocessPortraitImage(loadedImg, width, height);
     const originX = (width - processed.displayW) / 2;
-    const originY = Math.max(54, (height - processed.displayH) / 2 - 42);
+    const originY = Math.max(12, (height * 0.62 - processed.displayH) / 2);
     const centerX = originX + processed.displayW / 2;
     const centerY = originY + processed.displayH / 2;
 
@@ -395,7 +412,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
 
     rafId = window.requestAnimationFrame(animate);
     return () => window.cancelAnimationFrame(rafId);
-  }, [loadedImg]);
+  }, [loadedImg, viewportRevision]);
 
   // Sequential fade-in of emotional messages & white flower NEXT button after 3s reveal completes
   useEffect(() => {
@@ -419,7 +436,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
   };
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-center justify-end overflow-hidden bg-black px-4 pb-8 pt-6 text-center text-white">
+    <div className="relative flex min-h-dvh w-full flex-col items-center justify-end overflow-x-hidden bg-black px-4 pb-8 pt-6 text-center text-white">
       {/* Black Canvas Portrait Stage */}
       <canvas
         ref={canvasRef}
@@ -470,7 +487,7 @@ export const Page7ParticlePortrait: React.FC<Page7ParticlePortraitProps> = ({
 
       {/* Emotional Messages & White Flower NEXT Button below portrait */}
       {!needsUpload && (
-        <div className="relative z-20 mt-auto flex max-w-2xl flex-col items-center gap-3 pt-[52dvh] sm:pt-[56dvh]">
+        <div className="relative z-20 mt-auto flex max-w-2xl flex-col items-center gap-3 pt-[61dvh]">
           {showMsg1 && (
             <p
               className="font-display animate-fade-in-up text-base font-medium leading-relaxed text-white/95 sm:text-xl"
